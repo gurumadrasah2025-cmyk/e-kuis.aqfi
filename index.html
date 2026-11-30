@@ -1,0 +1,192 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Soal PAS Nurul Iman</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<style>
+/* Layout: satu kolom sempit; header madrasah, menu dua tab lengket, daftar soal, hasil nilai di atas panel */
+:root{
+  --bg:#f3f6f4; --surface:#ffffff; --fg:#14231d; --muted:#5a6b63; --line:#d6e0da;
+  --accent:#0f6b4f; --accent-fg:#ffffff; --accent-soft:#e0f0e8;
+  --gold:#b7791f; --good:#157347; --good-soft:#dff3e7; --bad:#b42318; --bad-soft:#fde8e6;
+  --font:'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0e1714; --surface:#16231e; --fg:#e6efe9; --muted:#9bb0a5; --line:#28392f;
+  --accent:#4cc19a; --accent-fg:#06231a; --accent-soft:#1b3a2e;
+  --gold:#e0a64a; --good:#5fd08e; --good-soft:#173a29; --bad:#ff8b7f; --bad-soft:#3d1c19; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0e1714; --surface:#16231e; --fg:#e6efe9; --muted:#9bb0a5; --line:#28392f;
+  --accent:#4cc19a; --accent-fg:#06231a; --accent-soft:#1b3a2e;
+  --gold:#e0a64a; --good:#5fd08e; --good-soft:#173a29; --bad:#ff8b7f; --bad-soft:#3d1c19; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--font);font-size:16px;line-height:1.55}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--surface)}
+.wrap{max-width:720px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header.top{background:var(--surface);border-bottom:1px solid var(--line)}
+header.top .wrap{padding-block:20px 0}
+.eyebrow{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);font-weight:700;margin:0}
+h1{font-size:clamp(22px,5vw,28px);line-height:1.2;margin:4px 0 14px;font-weight:800;text-wrap:balance}
+.who{display:flex;gap:8px;align-items:center;margin-bottom:16px;flex-wrap:wrap}
+.who label{font-size:13px;color:var(--muted);font-weight:600}
+.who input{flex:1;min-width:180px;font:inherit;padding:9px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg)}
+.tabs{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--surface);border-bottom:1px solid var(--line)}
+.tabs .wrap{display:flex;gap:4px}
+.tab{flex:1;font:inherit;font-weight:700;background:none;border:0;border-bottom:3px solid transparent;color:var(--muted);padding:12px 8px 10px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px}
+.tab small{font-weight:500;font-size:12px}
+.tab[aria-selected="true"]{color:var(--accent);border-bottom-color:var(--accent)}
+.tab:focus-visible,.btn:focus-visible,.opt:has(input:focus-visible){outline:3px solid var(--gold);outline-offset:2px}
+main{padding-block:20px 56px}
+.panel[hidden]{display:none}
+.intro{color:var(--muted);font-size:14px;margin:0 0 16px}
+.bar{height:6px;background:var(--line);border-radius:99px;overflow:hidden;margin:0 0 20px}
+.bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .25s}
+.result{background:var(--accent-soft);border:1px solid var(--accent);border-radius:12px;padding:18px;margin-bottom:20px}
+.result .score{font-size:40px;font-weight:800;line-height:1;color:var(--accent)}
+.result p{margin:6px 0 0}
+.q{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:12px}
+.q.unanswered{border-color:var(--bad)}
+.q h3{font-size:16px;font-weight:600;margin:0 0 12px;display:flex;gap:10px;line-height:1.5}
+.q h3 b{flex:none;min-width:28px;height:28px;border-radius:8px;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;font-size:13px;font-weight:800}
+.opts{display:grid;gap:8px}
+.opt{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid var(--line);border-radius:10px;cursor:pointer;background:var(--bg)}
+.opt input{margin:5px 0 0;accent-color:var(--accent);flex:none}
+.opt span{min-width:0}
+.opt:hover{border-color:var(--accent)}
+.opt:has(input:checked){border-color:var(--accent);background:var(--accent-soft)}
+.opt.right{border-color:var(--good);background:var(--good-soft)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.locked .opt{cursor:default}
+.tag{margin-left:auto;font-size:12px;font-weight:700;white-space:nowrap}
+.right .tag{color:var(--good)} .wrong .tag{color:var(--bad)}
+.actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:20px}
+.btn{font:inherit;font-weight:700;padding:12px 20px;border-radius:10px;border:1px solid var(--accent);background:var(--accent);color:var(--accent-fg);cursor:pointer}
+.btn.ghost{background:none;color:var(--accent)}
+.msg{color:var(--bad);font-weight:600;font-size:14px}
+@media (prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style>
+
+<header class="top"><div class="wrap">
+  <p class="eyebrow">Penilaian Akhir Semester 1 · 2026</p>
+  <h1>Madrasah Diniyah Takmiliyah Wustho Nurul Iman</h1>
+  <div class="who"><label for="nama">Nama</label><input id="nama" type="text" placeholder="Tulis nama lengkap" autocomplete="name"></div>
+</div></header>
+<nav class="tabs" aria-label="Menu mata pelajaran"><div class="wrap" role="tablist">
+  <button class="tab" role="tab" id="t-aqidah" aria-selected="true" aria-controls="p-aqidah" data-k="aqidah">Soal Aqidah Akhlak<small id="s-aqidah">0 / 25 terjawab</small></button>
+  <button class="tab" role="tab" id="t-fiqih" aria-selected="false" aria-controls="p-fiqih" data-k="fiqih">Soal Fiqih<small id="s-fiqih">0 / 25 terjawab</small></button>
+</div></nav>
+<main class="wrap">
+  <section class="panel" id="p-aqidah" role="tabpanel" aria-labelledby="t-aqidah"></section>
+  <section class="panel" id="p-fiqih" role="tabpanel" aria-labelledby="t-fiqih" hidden></section>
+</main>
+
+<script>
+var DATA={
+aqidah:{title:"Aqidah Akhlak",q:[
+["Iman kepada hari akhir berarti meyakini bahwa ....",["kehidupan manusia berakhir ketika meninggal dunia","seluruh alam semesta akan hancur dan manusia dibangkitkan kembali oleh Allah Swt.","setiap manusia dapat menentukan sendiri waktu kiamat","kehidupan dunia berlangsung selamanya"],1],
+["Hari akhir disebut juga yaumul ba'ats karena pada hari itu manusia ....",["dikumpulkan di Padang Mahsyar","menerima catatan amal","dibangkitkan dari alam kubur","ditimbang amal perbuatannya"],2],
+["Peristiwa berkumpulnya seluruh manusia setelah dibangkitkan untuk menunggu keputusan Allah Swt. disebut ....",["yaumul mahsyar","yaumul mizan","yaumul hisab","yaumul jaza"],0],
+["Salah satu dalil naqli tentang kepastian datangnya hari kiamat terdapat dalam Al-Qur'an Surah ....",["Al-Fil ayat 1","Al-Kautsar ayat 1","Al-Ma'un ayat 1","Al-Hajj ayat 7"],3],
+["Contoh tanda-tanda kiamat sugra adalah ....",["matahari terbit dari barat","wafatnya seseorang","keluarnya Ya'juj dan Ma'juj","munculnya Dajjal"],1],
+["Beriman kepada hari akhir seharusnya mendorong seseorang untuk ....",["menunda semua amal baik","berbuat sesuka hati karena dunia sementara","berhati-hati dalam bertindak dan memperbanyak amal saleh","hanya memikirkan kehidupan dunia"],2],
+["Perilaku mawas diri sebagai wujud iman kepada hari akhir ditunjukkan oleh tindakan ....",["mengevaluasi perbuatan dan segera memperbaiki kesalahan","menyalahkan orang lain atas kesalahan sendiri","merasa pasti masuk surga tanpa berusaha","mengabaikan nasihat yang baik"],0],
+["Orang yang berilmu akan berusaha menggunakan pengetahuannya untuk ....",["mendapat pujian dengan segala cara","merendahkan orang yang belum tahu","kepentingan diri sendiri saja","memberi manfaat dan melakukan kebaikan"],3],
+["Contoh perilaku kerja keras bagi seorang pelajar adalah ....",["belajar hanya ketika akan ujian","mengerjakan tugas dengan tekun dan tidak mudah menyerah","menyalin tugas teman agar cepat selesai","menghindari tugas yang sulit"],1],
+["Kreatif berarti kemampuan untuk ....",["meniru semua pekerjaan orang lain","menghindari perubahan","menghasilkan gagasan atau cara baru yang bermanfaat","bekerja tanpa tujuan"],2],
+["Sikap produktif ditunjukkan dengan ....",["menghasilkan karya atau menyelesaikan pekerjaan yang bermanfaat","menghabiskan waktu tanpa kegiatan","menunda pekerjaan sampai batas akhir","mengumpulkan banyak rencana tanpa tindakan"],0],
+["Inovatif berbeda dari sekadar kreatif karena inovatif lebih menekankan pada ....",["menghafal gagasan orang lain","membuat sesuatu yang sulit dipahami","menolak semua cara baru","menerapkan gagasan atau pembaruan sehingga memberi manfaat nyata"],3],
+["Ketika hasil karya kelompok mendapat kritik, sikap yang mencerminkan akhlak terpuji adalah ....",["marah dan menolak semua masukan","menerima kritik yang membangun lalu memperbaiki karya","menyalahkan anggota kelompok lain","menghentikan pekerjaan tanpa evaluasi"],1],
+["Adab kepada saudara, teman, dan tetangga bertujuan untuk ....",["menunjukkan kelebihan diri","membatasi hubungan sosial","menciptakan hubungan yang rukun, saling menghormati, dan penuh kasih sayang","mendapat keuntungan dari orang lain"],2],
+["Salah satu contoh adab kepada tetangga adalah ....",["menjaga ketenangan dan tidak mengganggu kenyamanan mereka","membunyikan musik keras pada malam hari","mengambil barang tanpa izin","membicarakan kekurangan tetangga"],0],
+["Ketika teman sedang berbicara, sikap beradab yang tepat adalah ....",["memotong pembicaraan agar cepat selesai","mengalihkan perhatian dengan bermain gawai","menertawakan pendapatnya","mendengarkan dengan baik dan tidak merendahkannya"],3],
+["Jika mengetahui saudara atau teman sedang mengalami kesulitan, sebaiknya kita ....",["membiarkannya agar belajar sendiri","membantu sesuai kemampuan dengan ikhlas","menyebarkan kesulitannya kepada orang lain","memanfaatkan keadaan tersebut"],1],
+["Salah satu cara membiasakan diri beradab Islami kepada saudara, teman, dan tetangga adalah ....",["hanya bersikap baik kepada orang yang menguntungkan","menuntut orang lain selalu menyapa lebih dahulu","membiasakan salam, sopan santun, tolong-menolong, dan menjaga lisan","menghindari semua kegiatan bersama"],2],
+["Hikmah menerapkan adab Islami dalam pergaulan adalah ....",["terjalinnya persaudaraan dan terciptanya lingkungan yang damai","bertambahnya perselisihan","orang lain menjadi takut kepada kita","setiap orang bebas mengabaikan hak orang lain"],0],
+["Usman bin Affan r.a. dikenal sebagai sahabat Nabi Muhammad saw. yang memiliki sifat ....",["keras dan suka memaksakan kehendak","pemarah dan boros","sombong terhadap kaum muslimin","pemalu, dermawan, dan santun"],3],
+["Salah satu jasa besar Usman bin Affan r.a. bagi umat Islam adalah ....",["memimpin pembangunan Ka'bah pertama kali","menyeragamkan penulisan mushaf Al-Qur'an dan mengirim salinannya ke berbagai wilayah","menjadi panglima Perang Badar","menyusun seluruh kitab hadis"],1],
+["Ali bin Abi Thalib dikenal sebagai pribadi yang ....",["tidak peduli terhadap ilmu","menghindari tanggung jawab","berani, cerdas, dan memiliki keluasan ilmu","menolak membantu Rasulullah saw."],2],
+["Keteladanan Ali bin Abi Thalib r.a. yang dapat diterapkan oleh pelajar adalah ....",["mencintai ilmu, berani membela kebenaran, dan bertanggung jawab","mengutamakan kepentingan pribadi","meremehkan pendapat orang lain","menghindari tugas yang berat"],0],
+["Sikap dermawan Usman bin Affan r.a. dapat diteladani siswa dengan cara ....",["memamerkan semua bantuan yang diberikan","memberi hanya agar dipuji","menolak berbagi dengan teman","menyisihkan sebagian rezeki atau bekal untuk membantu yang membutuhkan"],3],
+["Pelajaran penting dari keteladanan Usman bin Affan dan Ali bin Abi Thalib adalah ....",["kedudukan lebih penting daripada akhlak","menggabungkan keimanan dengan ilmu, keberanian, kesantunan, dan kepedulian","keberanian harus disertai sikap kasar","ilmu tidak perlu diamalkan"],1]
+]},
+fiqih:{title:"Fiqih",q:[
+["Ketika seseorang lupa melakukan salah satu sunah ab‘ad dalam salat, ia dianjurkan melakukan sujud ....",["syukur","tilawah","sahwi","biasa"],2],
+["Sujud sahwi dilakukan karena ....",["memperoleh nikmat yang besar","lupa atau ragu dalam pelaksanaan salat","membaca ayat sajdah","selesai membaca Al-Qur’an"],1],
+["Sujud syukur merupakan bentuk ....",["permohonan ampun karena lupa","rasa terima kasih kepada Allah atas nikmat atau terhindar dari bahaya","pengganti rakaat salat","penghormatan kepada sesama manusia"],1],
+["Sujud tilawah disunahkan ketika seseorang ....",["mendengar atau membaca ayat sajdah","selesai berpuasa","menerima zakat","selesai melaksanakan iktikaf"],0],
+["Perbedaan utama sujud syukur dan sujud tilawah terletak pada ....",["jumlah rakaat salat","sebab pelaksanaannya","waktu membayar zakat","bacaan azan"],1],
+["Jika seseorang ragu tentang jumlah rakaat yang telah dikerjakan, tindakan yang tepat menurut ketentuan sujud sahwi adalah ....",["langsung membatalkan salat","menambah rakaat tanpa pertimbangan","mengikuti ketentuan menghilangkan keraguan lalu melakukan sujud sahwi","mengganti salat dengan sedekah"],2],
+["Zakat menurut istilah adalah ....",["pemberian sukarela tanpa aturan","sejumlah harta tertentu yang wajib dikeluarkan menurut syariat untuk diberikan kepada golongan yang berhak","pinjaman kepada orang miskin","hadiah kepada kerabat"],1],
+["Zakat fitrah wajib ditunaikan oleh muslim yang memenuhi syarat pada bulan ....",["Muharam","Ramadan","Safar","Rajab"],1],
+["Waktu yang paling utama untuk mengeluarkan zakat fitrah adalah ....",["setelah salat Idulfitri","sebelum salat Idulfitri","setiap tanggal 10 Muharam","setelah bulan Zulhijah"],1],
+["Salah satu tujuan zakat adalah ....",["menumbuhkan sifat kikir","membersihkan harta dan membantu orang yang membutuhkan","membatasi hubungan sosial","menjadikan semua orang memiliki harta sama banyak"],1],
+["Orang yang berhak menerima zakat disebut ....",["muzaki","mustahik","amil saja","muallaf saja"],1],
+["Orang yang mengeluarkan zakat disebut ....",["mustahik","fakir","muzaki","gharim"],2],
+["Di bawah ini yang termasuk golongan penerima zakat adalah ....",["orang kaya yang berkecukupan","fakir dan miskin","orang yang sengaja menimbun harta","semua orang tanpa ketentuan"],1],
+["Puasa menurut istilah syariat berarti ....",["menahan diri dari makan saja","menahan diri dari hal-hal yang membatalkan puasa sejak terbit fajar sampai terbenam matahari disertai niat","tidak berbicara sepanjang hari","mengurangi waktu tidur"],1],
+["Puasa Ramadan hukumnya .... bagi setiap muslim yang memenuhi syarat.",["sunah","mubah","wajib","makruh"],2],
+["Salah satu hal yang membatalkan puasa apabila dilakukan dengan sengaja adalah ....",["tidur pada siang hari","makan dan minum","mandi","berkumur secara wajar"],1],
+["Puasa sunah Senin-Kamis dilaksanakan pada hari ....",["Ahad dan Selasa","Senin dan Kamis","Rabu dan Jumat","Jumat dan Sabtu"],1],
+["Seseorang yang sedang dalam perjalanan jauh dan memenuhi ketentuan rukhsah boleh tidak berpuasa Ramadan, kemudian ....",["tidak perlu mengganti selamanya","menggantinya pada hari lain sesuai ketentuan","membayar zakat fitrah dua kali","menggantinya dengan salat sunah"],1],
+["Contoh perilaku yang mencerminkan hikmah puasa adalah ....",["mudah marah ketika lapar","membiasakan sabar dan peduli kepada orang lain","menghindari semua kegiatan","merendahkan orang yang tidak berpuasa"],1],
+["Iktikaf adalah ....",["berdiam diri di masjid dengan niat beribadah kepada Allah","bepergian untuk berdagang","membagikan harta kepada fakir miskin","berpuasa tanpa sahur"],0],
+["Tempat utama untuk melaksanakan iktikaf adalah ....",["pasar","rumah makan","masjid","lapangan olahraga"],2],
+["Salah satu tujuan melaksanakan iktikaf adalah ....",["memperbanyak kesibukan duniawi","mendekatkan diri kepada Allah dengan memperbanyak ibadah","menghindari kewajiban sosial selamanya","mencari pujian manusia"],1],
+["Amalan yang tepat dilakukan selama iktikaf adalah ....",["memperbanyak zikir, membaca Al-Qur’an, dan salat sunah","bercanda hingga mengganggu jamaah","berjualan di dalam masjid","tidur sepanjang waktu tanpa beribadah"],0],
+["Seseorang yang berniat iktikaf kemudian keluar masjid tanpa keperluan yang dibenarkan dapat ....",["menyempurnakan iktikaf tanpa pengaruh apa pun","memengaruhi keabsahan atau kesinambungan iktikaf sesuai jenis iktikaf dan ketentuannya","memperoleh kewajiban zakat","mengganti iktikaf dengan puasa wajib"],1],
+["Sikap yang menunjukkan pemahaman terhadap hikmah iktikaf adalah ....",["menggunakan waktu di masjid untuk memperbanyak ibadah dan introspeksi diri","mengganggu orang yang sedang salat","menjadikan masjid tempat bermain","meninggalkan salat berjamaah tanpa alasan"],0]
+]}};
+var L="abcd",S={};
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function build(k){
+  var d=DATA[k],p=document.getElementById("p-"+k);S[k]={ans:{},done:false};p.textContent="";
+  var res=el("div","result");res.hidden=true;res.id="res-"+k;res.setAttribute("tabindex","-1");p.appendChild(res);
+  p.appendChild(el("p","intro","Pilihan ganda "+d.title+" · "+d.q.length+" soal. Pilih satu jawaban yang paling tepat untuk setiap soal."));
+  var bar=el("div","bar");bar.appendChild(el("i"));bar.id="bar-"+k;p.appendChild(bar);
+  var list=el("div","list");list.id="list-"+k;
+  d.q.forEach(function(q,i){
+    var box=el("div","q");box.id="q-"+k+"-"+i;
+    var h=el("h3");h.appendChild(el("b",null,i+1));h.appendChild(el("span",null,q[0]));box.appendChild(h);
+    var g=el("div","opts");g.setAttribute("role","radiogroup");
+    q[1].forEach(function(o,j){
+      var lb=el("label","opt"),r=el("input");r.type="radio";r.name=k+i;r.value=j;
+      r.addEventListener("change",function(){S[k].ans[i]=j;box.classList.remove("unanswered");upd(k)});
+      lb.appendChild(r);lb.appendChild(el("span",null,L[j]+". "+o));g.appendChild(lb)});
+    box.appendChild(g);list.appendChild(box)});
+  p.appendChild(list);
+  var a=el("div","actions"),b=el("button","btn","Selesai dan lihat nilai"),m=el("span","msg");m.id="msg-"+k;m.setAttribute("role","status");
+  b.type="button";b.addEventListener("click",function(){finish(k)});a.appendChild(b);a.appendChild(m);p.appendChild(a);
+  upd(k)}
+function upd(k){var n=Object.keys(S[k].ans).length,t=DATA[k].q.length;
+  document.getElementById("s-"+k).textContent=S[k].done?("Nilai "+S[k].score):(n+" / "+t+" terjawab");
+  document.querySelector("#bar-"+k+" i").style.width=(n/t*100)+"%"}
+function finish(k){
+  var s=S[k],d=DATA[k],miss=[],m=document.getElementById("msg-"+k);
+  d.q.forEach(function(q,i){if(s.ans[i]==null)miss.push(i)});
+  if(miss.length){m.textContent="Masih ada "+miss.length+" soal belum dijawab: no. "+miss.slice(0,8).map(function(i){return i+1}).join(", ")+(miss.length>8?" dan lainnya":"")+".";
+    miss.forEach(function(i){document.getElementById("q-"+k+"-"+i).classList.add("unanswered")});
+    document.getElementById("q-"+k+"-"+miss[0]).scrollIntoView({behavior:"smooth",block:"center"});return}
+  m.textContent="";var ok=0;
+  d.q.forEach(function(q,i){var box=document.getElementById("q-"+k+"-"+i),opts=box.querySelectorAll(".opt");
+    box.classList.add("locked");
+    opts.forEach(function(o,j){var r=o.querySelector("input");r.disabled=true;
+      if(j===q[2]){o.classList.add("right");o.appendChild(el("span","tag",s.ans[i]===j?"Benar":"Kunci"))}
+      else if(j===s.ans[i]){o.classList.add("wrong");o.appendChild(el("span","tag","Jawabanmu"))}});
+    if(s.ans[i]===q[2])ok++});
+  s.done=true;s.score=Math.round(ok/d.q.length*100);
+  var nm=document.getElementById("nama").value.trim(),r=document.getElementById("res-"+k);
+  r.textContent="";r.hidden=false;
+  r.appendChild(el("div","score",s.score));
+  r.appendChild(el("p",null,(nm?nm+", ":"")+"jawaban benar "+ok+" dari "+d.q.length+" soal "+d.title+"."));
+  var b=el("button","btn ghost","Ulangi soal "+d.title);b.type="button";b.style.marginTop="12px";
+  b.addEventListener("click",function(){build(k);window.scrollTo({top:0,behavior:"smooth"})});r.appendChild(b);
+  var btn=document.querySelector("#p-"+k+" .actions .btn");btn.hidden=true;
+  upd(k);r.focus();r.scrollIntoView({behavior:"smooth",block:"start"})}
+function show(k){document.querySelectorAll(".tab").forEach(function(t){t.setAttribute("aria-selected",t.dataset.k===k)});
+  document.querySelectorAll(".panel").forEach(function(p){p.hidden=p.id!=="p-"+k});
+  try{location.hash=k}catch(e){}window.scrollTo(0,0)}
+document.querySelectorAll(".tab").forEach(function(t){t.addEventListener("click",function(){show(t.dataset.k)})});
+build("aqidah");build("fiqih");
+if(location.hash==="#fiqih")show("fiqih");
+</script>
+
+</body></html>
